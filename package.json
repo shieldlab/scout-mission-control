@@ -1,0 +1,16 @@
+{
+  "name": "scout-mission-control",
+  "version": "5.0.0",
+  "private": true,
+  "description": "Research prototype: resource-aware LLM-assisted Python learning game",
+  "license": "MIT",
+  "type": "commonjs",
+  "scripts": {
+    "start": "python3 server.py",
+    "test": "python3 -m unittest discover -s tests && node --test tests/js/scenarios.test.mjs",
+    "test:e2e": "node tests/e2e/playthrough.cjs resource && node tests/e2e/playthrough.cjs control"
+  },
+  "devDependencies": {
+    "playwright": "^1.48.0"
+  }
+}

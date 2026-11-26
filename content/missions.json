@@ -1,0 +1,869 @@
+{
+ "schema": "scout.content/5.1",
+ "missions": [
+  {
+   "id": "hello",
+   "title": "Make first contact",
+   "short": "Hello, world!",
+   "phase": 0,
+   "concept": "Print a message",
+   "file": "hello.py",
+   "story": "Your rover has landed. Mission control is listening, but the radio has never sent a message. Give it its first words.",
+   "goal": "Replace the three dots with Hello, world! Keep the quotation marks, then run your code.",
+   "starter": "print(\"...\")\n",
+   "guide": "print() displays text. Put your message inside quotation marks: print(\"Your message\"). The quotation marks themselves do not appear in the output.",
+   "tests": [
+    {
+     "name": "A message reaches mission control",
+     "kind": "stdout",
+     "expected": "Hello, world!"
+    }
+   ],
+   "success": "Radio online. Your first Python message reached mission control.",
+   "effect": "comms",
+   "conceptNote": "Text inside quotation marks is a string. print() displays it.",
+   "hintLadder": [],
+   "assistance": "guide",
+   "briefing": {
+    "title": "Every Run uses electricity",
+    "idea": "Each time you press Run, your computer does real work and draws electrical power. The Observatory records every run and every hint as an event, and says where each number comes from.",
+    "example": "Watch the Observatory after your first run: it counts the run as one event and shows its energy with a label such as AUTHORED or UNKNOWN.",
+    "calc": null,
+    "check": {
+     "q": "What does the Observatory record each time you press Run?",
+     "options": [
+      "Only whether the checks passed",
+      "A computational event with an energy record",
+      "Your grade for the mission"
+     ],
+     "correct": 1,
+     "explain": "Every run is a computational event. Its energy is recorded with a label that says how it was obtained."
+    }
+   },
+   "controlBriefing": {
+    "title": "Radio links",
+    "idea": "A rover talks to mission control by radio. Messages are short because the link is slow and far away.",
+    "example": "A one-line status message such as Hello, world! confirms that the link works before anything else is sent.",
+    "check": {
+     "q": "Why are rover messages kept short?",
+     "options": [
+      "The radio link is slow and far away",
+      "Rovers cannot store text",
+      "Mission control reads only one word"
+     ],
+     "correct": 0,
+     "explain": "Long-distance radio links are slow, so short messages arrive faster."
+    }
+   }
+  },
+  {
+   "id": "name",
+   "title": "Give your rover a name",
+   "short": "Meet Scout",
+   "phase": 0,
+   "concept": "Variables & strings",
+   "file": "identity.py",
+   "story": "Mission control needs to know who is transmitting. Store the rover’s name in a variable, then use it in a greeting.",
+   "goal": "Set name to \"Scout\". The second line should display Hello, Scout.",
+   "starter": "name = \"?\"\nprint(\"Hello,\", name)\n",
+   "guide": "A variable stores a value: name = \"Scout\". Use the variable without quotation marks to retrieve that value. print(\"Hello,\", name) puts a space between the two items.",
+   "tests": [
+    {
+     "name": "The identity variable is set",
+     "kind": "value",
+     "variable": "name",
+     "expected": "Scout"
+    },
+    {
+     "name": "The greeting uses the name",
+     "kind": "stdout",
+     "expected": "Hello, Scout"
+    }
+   ],
+   "success": "Identity confirmed. Scout is ready for the expedition.",
+   "effect": "identity",
+   "conceptNote": "Variables let you store a value and use it elsewhere.",
+   "hintLadder": [],
+   "assistance": "guide",
+   "briefing": {
+    "title": "Power vs energy",
+    "idea": "Power, in watts (W), is how fast electricity is used at one moment. Energy, in watt-hours (Wh), is power multiplied by time. A short task at high power can use less energy than a long task at low power.",
+    "example": "A laptop drawing 20 W for 30 seconds uses 20 × 30 / 3600 = 0.167 Wh, which is 167 mWh.",
+    "calc": "energy",
+    "check": {
+     "q": "Which of these is a unit of energy?",
+     "options": [
+      "W (watt)",
+      "Wh (watt-hour)",
+      "L/kWh (litres per kilowatt-hour)"
+     ],
+     "correct": 1,
+     "explain": "Watts measure power; watt-hours measure energy, which is power × time."
+    }
+   },
+   "controlBriefing": {
+    "title": "Names and identifiers",
+    "idea": "Every rover has an identifier so that mission control knows which machine sent a message.",
+    "example": "Two rovers named Scout and Rover-2 can share one radio channel because each message carries its sender's name.",
+    "check": {
+     "q": "Why does each rover need a name?",
+     "options": [
+      "So messages can be traced to the right rover",
+      "So it can move faster",
+      "To save battery"
+     ],
+     "correct": 0,
+     "explain": "An identifier tells mission control which rover sent each message."
+    }
+   }
+  },
+  {
+   "id": "power",
+   "title": "Bring the power system online",
+   "short": "Power up",
+   "phase": 0,
+   "concept": "Numbers & arithmetic",
+   "file": "power.py",
+   "story": "Scout has three energy stores. Add their values to check whether the rover has enough fictional battery units for its trip.",
+   "goal": "Calculate total using battery, solar, and reserve. Display the total: 40.",
+   "starter": "battery = 20\nsolar = 15\nreserve = 5\ntotal = 0  # Replace 0 with your calculation\nprint(total)\n",
+   "guide": "Numbers do not need quotation marks. + adds numbers. You can calculate with variables, for example total = first + second.",
+   "tests": [
+    {
+     "name": "All three stores contribute",
+     "kind": "value",
+     "variable": "total",
+     "expected": 40
+    },
+    {
+     "name": "The power report is displayed",
+     "kind": "stdout",
+     "expected": "40"
+    }
+   ],
+   "success": "Power system online. Scout has 40 fictional battery units.",
+   "effect": "power",
+   "conceptNote": "These rover battery units belong to the story. They are separate from the coding session’s environmental scenarios.",
+   "quiz": {
+    "q": "If reserve changes from 5 to 8, what should the total become?",
+    "options": [
+     "40",
+     "43",
+     "48"
+    ],
+    "correct": 1,
+    "explain": "The new total is 20 + 15 + 8 = 43. A calculation using variables updates when their values change."
+   },
+   "hintLadder": [],
+   "assistance": "guide",
+   "briefing": {
+    "title": "Totals add up",
+    "idea": "A session's energy is the sum of the energy of all its events, just as total = battery + solar + reserve. Many small events can add up to more than one large one.",
+    "example": "Three runs of 0.2, 0.3 and 0.1 mWh total 0.6 mWh.",
+    "calc": "energy",
+    "check": {
+     "q": "Two runs use 0.4 mWh and 0.5 mWh. What is the total?",
+     "options": [
+      "0.9 mWh",
+      "0.45 mWh",
+      "0.2 mWh"
+     ],
+     "correct": 0,
+     "explain": "Energy adds: 0.4 + 0.5 = 0.9 mWh."
+    }
+   },
+   "controlBriefing": {
+    "title": "Rover power budget",
+    "idea": "A rover's battery units come from several stores. Mission planners add them up before every trip.",
+    "example": "A battery of 20 units, solar of 15 and a reserve of 5 give 40 units for the trip.",
+    "check": {
+     "q": "Stores of 10, 10 and 4 units give how many units?",
+     "options": [
+      "24",
+      "20",
+      "14"
+     ],
+     "correct": 0,
+     "explain": "10 + 10 + 4 = 24 units."
+    }
+   }
+  },
+  {
+   "id": "temperature",
+   "title": "Calibrate the temperature display",
+   "short": "Read the weather",
+   "phase": 1,
+   "concept": "Expressions & conversion",
+   "file": "weather.py",
+   "story": "The rover’s thermometer reports Celsius. Mission control wants Fahrenheit. Build the conversion before Scout leaves the landing site.",
+   "goal": "Calculate fahrenheit = celsius × 9/5 + 32. The checks change celsius to test the same expression with different readings.",
+   "starter": "celsius = 20\nfahrenheit = 0  # Write the conversion here\nprint(fahrenheit)\n",
+   "guide": "Python uses * for multiplication and / for division. Multiplication and division happen before addition. A result such as 68.0 is a floating-point number.",
+   "tests": [
+    {
+     "name": "A mild day: 20 °C",
+     "kind": "value",
+     "inputs": {
+      "celsius": 20
+     },
+     "variable": "fahrenheit",
+     "expected": 68
+    },
+    {
+     "name": "Freezing: 0 °C",
+     "kind": "value",
+     "inputs": {
+      "celsius": 0
+     },
+     "variable": "fahrenheit",
+     "expected": 32
+    },
+    {
+     "name": "A cold night: −10 °C",
+     "kind": "value",
+     "inputs": {
+      "celsius": -10
+     },
+     "variable": "fahrenheit",
+     "expected": 14
+    }
+   ],
+   "success": "Weather display calibrated. Scout can report temperatures correctly.",
+   "effect": "weather",
+   "conceptNote": "A general expression works for new inputs, not just the example you first saw.",
+   "quiz": {
+    "q": "What does 10 * 9 / 5 + 32 evaluate to?",
+    "options": [
+     "50.0",
+     "18.0",
+     "42.0"
+    ],
+    "correct": 0,
+    "explain": "10 × 9 / 5 is 18. Adding 32 gives 50."
+   },
+   "hintLadder": [
+    "What should happen to celsius first: multiplying, dividing, or adding?",
+    "Look at the line that assigns fahrenheit. Right now it never uses celsius.",
+    "An expression can use a variable: area = width * height. Build fahrenheit from celsius the same way, using the formula in the goal."
+   ],
+   "assistance": "coach",
+   "briefing": {
+    "title": "From energy to water",
+    "idea": "Power plants use water, mostly for cooling, so electricity carries a water cost. Electricity-related water = energy × grid water intensity, in litres per kWh. The units work out neatly: Wh × L/kWh = mL.",
+    "example": "0.5 Wh on a grid with 2 L/kWh: 0.5 × 2 = 1 mL of water.",
+    "calc": "water",
+    "check": {
+     "q": "Energy doubles and the grid water intensity stays the same. What happens to the water?",
+     "options": [
+      "It doubles",
+      "It stays the same",
+      "It halves"
+     ],
+     "correct": 0,
+     "explain": "Water = energy × intensity, so doubling the energy doubles the water."
+    }
+   },
+   "controlBriefing": {
+    "title": "Temperature scales",
+    "idea": "Rover thermometers report Celsius; many operators read Fahrenheit. A formula converts one to the other.",
+    "example": "0 °C is 32 °F; 100 °C is 212 °F.",
+    "check": {
+     "q": "Water freezes at 0 °C. What is that in °F?",
+     "options": [
+      "32 °F",
+      "0 °F",
+      "100 °F"
+     ],
+     "correct": 0,
+     "explain": "F = C × 9/5 + 32, so 0 °C is 32 °F."
+    }
+   }
+  },
+  {
+   "id": "warning",
+   "title": "Teach Scout when to stop",
+   "short": "Spot a hazard",
+   "phase": 1,
+   "concept": "If / else & comparisons",
+   "file": "warning.py",
+   "story": "The route can get hot. Scout needs to display ALERT at or above 30 °C, and SAFE otherwise.",
+   "goal": "Replace the unconditional print with an if / else decision. Include the exact boundary of 30.",
+   "starter": "temperature = 35\nthreshold = 30\nprint(\"SAFE\")\n",
+   "guide": "if condition: runs its indented block when the condition is true. else: handles the other case. >= means greater than or equal to. Use four spaces for indentation.",
+   "tests": [
+    {
+     "name": "Hot terrain: 35 °C",
+     "kind": "stdout",
+     "inputs": {
+      "temperature": 35
+     },
+     "expected": "ALERT"
+    },
+    {
+     "name": "Cool terrain: 25 °C",
+     "kind": "stdout",
+     "inputs": {
+      "temperature": 25
+     },
+     "expected": "SAFE"
+    },
+    {
+     "name": "Boundary: exactly 30 °C",
+     "kind": "stdout",
+     "inputs": {
+      "temperature": 30
+     },
+     "expected": "ALERT"
+    }
+   ],
+   "success": "Hazard detection online. Scout stops at unsafe temperatures.",
+   "effect": "warning",
+   "conceptNote": "Boundary cases test exactly where a decision changes.",
+   "quiz": {
+    "q": "With a threshold of 30, which reading must display ALERT?",
+    "options": [
+     "29",
+     "30",
+     "Both 29 and 30"
+    ],
+    "correct": 1,
+    "explain": "“At or above” includes 30. The >= comparison handles equality."
+   },
+   "hintLadder": [
+    "Which comparison operator means 'at or above'?",
+    "Your program always prints SAFE. A decision needs an if block and an else block.",
+    "Pattern: if value >= limit: (indented action) else: (indented other action). Apply it to temperature and threshold."
+   ],
+   "challenge": "reversal",
+   "controlPrompt": "Describe the boundary case you tested and why it matters.",
+   "assistance": "coach",
+   "briefing": {
+    "title": "Count the whole workflow",
+    "idea": "What matters is all the computing needed to reach a working program, not the number or length of messages. A short hint is not automatically cheaper if many are needed.",
+    "example": "One long answer: 50 W × 18 s = 0.25 Wh. One short hint: 12 W × 15 s = 0.05 Wh. Four hints use 0.20 Wh (less); six hints use 0.30 Wh (more).",
+    "calc": "energy",
+    "check": {
+     "q": "What tells you more about a workflow's energy?",
+     "options": [
+      "How many messages were sent",
+      "The power and time of every step",
+      "How long each reply is on screen"
+     ],
+     "correct": 1,
+     "explain": "Energy depends on the power and time of all steps, not on message count."
+    }
+   },
+   "controlBriefing": {
+    "title": "Safe operating limits",
+    "idea": "Engineers set a threshold for each rover system. At or above it, the rover stops to protect itself.",
+    "example": "If the limit is 30 °C, a reading of exactly 30 °C must trigger the alert.",
+    "check": {
+     "q": "The limit is 30 °C and 'at or above' triggers an alert. Does 30 °C trigger it?",
+     "options": [
+      "Yes",
+      "No",
+      "Only at night"
+     ],
+     "correct": 0,
+     "explain": "'At or above' includes the boundary value itself."
+    }
+   }
+  },
+  {
+   "id": "steps",
+   "title": "Take five careful steps",
+   "short": "Start moving",
+   "phase": 1,
+   "concept": "For loops & range",
+   "file": "movement.py",
+   "story": "Scout is ready to move. Rather than writing five print statements, use a loop to count five steps toward the survey site.",
+   "goal": "Change the range so the output is 1, 2, 3, 4, 5, each on its own line.",
+   "starter": "for step in range(1, 3):\n    print(step)\n",
+   "guide": "range(start, stop) includes start but excludes stop. A for loop repeats its indented body for each value. range(1, 4) gives 1, 2, 3.",
+   "tests": [
+    {
+     "name": "Five steps, in order",
+     "kind": "stdout",
+     "expected": "1\n2\n3\n4\n5"
+    }
+   ],
+   "success": "Mobility online. Scout advances five steps toward the survey site.",
+   "effect": "movement",
+   "conceptNote": "A loop repeats an action. The stop value of range() is not included.",
+   "quiz": {
+    "q": "Which values does range(1, 4) produce?",
+    "options": [
+     "1, 2, 3",
+     "1, 2, 3, 4",
+     "0, 1, 2, 3"
+    ],
+    "correct": 0,
+    "explain": "The start is included and the stop is excluded, so the values are 1, 2, 3."
+   },
+   "hintLadder": [
+    "Run the starter. Which numbers appear, and which are missing?",
+    "range(start, stop) stops just before stop. Look at the second number in range(1, 3).",
+    "range(1, 4) gives 1, 2, 3. Which stop value gives five steps?"
+   ],
+   "assistance": "coach",
+   "briefing": {
+    "title": "Repetition multiplies",
+    "idea": "Repeating an action multiplies its energy: n repeats × energy per step. Small per-step costs grow quickly when code is re-run, answers are regenerated, or a loop runs many times.",
+    "example": "A run of 0.3 mWh repeated 50 times uses 50 × 0.3 = 15 mWh.",
+    "calc": "repeat",
+    "check": {
+     "q": "One step uses 2 mWh. How much do 10 repeats use?",
+     "options": [
+      "20 mWh",
+      "12 mWh",
+      "2 mWh"
+     ],
+     "correct": 0,
+     "explain": "10 × 2 mWh = 20 mWh."
+    }
+   },
+   "controlBriefing": {
+    "title": "Counting steps",
+    "idea": "Rovers move in measured steps. Counting steps tells mission control how far the rover has travelled.",
+    "example": "Five steps of 1 m each move the rover 5 m.",
+    "check": {
+     "q": "Eight steps of 2 m each move the rover how far?",
+     "options": [
+      "16 m",
+      "10 m",
+      "8 m"
+     ],
+     "correct": 0,
+     "explain": "8 × 2 m = 16 m."
+    }
+   }
+  },
+  {
+   "id": "readings",
+   "title": "Survey the sensor readings",
+   "short": "Survey the route",
+   "phase": 2,
+   "concept": "Lists, loops & counting",
+   "file": "survey.py",
+   "story": "Scout has collected four readings along the route. Count how many meet or exceed the threshold so mission control can plan a follow-up survey.",
+   "goal": "Loop through readings. Add 1 to count when a reading is at least threshold. The checks also try a quiet route and an empty route.",
+   "starter": "readings = [18, 25, 31, 12]\nthreshold = 25\ncount = 0\n# Count the qualifying readings\nprint(count)\n",
+   "guide": "A list holds several values: [18, 25, 31, 12]. for reading in readings: visits each value. count += 1 increases a counter. Keep the final print outside the loop.",
+   "tests": [
+    {
+     "name": "Mixed route",
+     "kind": "value",
+     "inputs": {
+      "readings": [
+       18,
+       25,
+       31,
+       12
+      ]
+     },
+     "variable": "count",
+     "expected": 2
+    },
+    {
+     "name": "Quiet route",
+     "kind": "value",
+     "inputs": {
+      "readings": [
+       10,
+       12
+      ]
+     },
+     "variable": "count",
+     "expected": 0
+    },
+    {
+     "name": "Empty route",
+     "kind": "value",
+     "inputs": {
+      "readings": []
+     },
+     "variable": "count",
+     "expected": 0
+    }
+   ],
+   "success": "Survey complete. Two points on this route need a follow-up visit.",
+   "effect": "survey",
+   "conceptNote": "An accumulator can count how many items satisfy a condition.",
+   "quiz": {
+    "q": "For [25, 25, 10] and threshold 25, what should count become?",
+    "options": [
+     "1",
+     "2",
+     "3"
+    ],
+    "correct": 1,
+    "explain": "Both values equal to 25 qualify. The result is 2."
+   },
+   "reflection": true,
+   "hintLadder": [
+    "Where in your program is each reading looked at one by one?",
+    "You need a loop over readings and, inside it, a condition that compares reading with threshold.",
+    "Counting pattern: start at 0, loop, and add 1 only when the condition is true. Keep print(count) after the loop."
+   ],
+   "challenge": "equal_energy_water",
+   "controlPrompt": "How did you check that your loop handles an empty list?",
+   "assistance": "coach",
+   "briefing": {
+    "title": "Data centers: two kinds of water",
+    "idea": "Remote AI services run in data centers. Facility energy = PUE × IT energy (PUE covers cooling and power losses). Water has two parts: site cooling = WUE × IT energy, and electricity-related = grid intensity × facility energy.",
+    "example": "IT energy 1 Wh, PUE 1.2, WUE 0.5 L/kWh, grid 2 L/kWh: site water 0.5 mL + electricity water 1.2 × 2 = 2.4 mL, total 2.9 mL.",
+    "calc": "facility",
+    "check": {
+     "q": "Same IT energy, but the site's WUE is higher. What happens to the water?",
+     "options": [
+      "It increases",
+      "It stays the same",
+      "It decreases"
+     ],
+     "correct": 0,
+     "explain": "Site water = WUE × IT energy, so a higher WUE means more water even at equal energy."
+    }
+   },
+   "controlBriefing": {
+    "title": "Sensor surveys",
+    "idea": "Rovers take many readings along a route. Mission control counts how many readings pass a threshold to decide where to look again.",
+    "example": "Readings 18, 25, 31 and 12 with a threshold of 25: two readings qualify.",
+    "check": {
+     "q": "Readings 5, 9, 9 with a threshold of 9: how many qualify ('at least')?",
+     "options": [
+      "2",
+      "1",
+      "3"
+     ],
+     "correct": 0,
+     "explain": "Both 9s meet 'at least 9'."
+    }
+   }
+  },
+  {
+   "id": "function",
+   "title": "Build a reusable weather tool",
+   "short": "Build a tool",
+   "phase": 2,
+   "concept": "Functions & return values",
+   "file": "tools.py",
+   "story": "Mission control needs the temperature conversion many times. Package your earlier expression into a function that returns its result.",
+   "goal": "Complete to_fahrenheit(celsius). Return the result rather than only printing it.",
+   "starter": "def to_fahrenheit(celsius):\n    return 0  # Return the converted value\n",
+   "guide": "def names a function and its parameters. An indented return sends a value back to the caller. print() displays a value; it does not replace return.",
+   "fn": "to_fahrenheit",
+   "tests": [
+    {
+     "name": "20 °C",
+     "kind": "call",
+     "args": [
+      20
+     ],
+     "expected": 68
+    },
+    {
+     "name": "0 °C",
+     "kind": "call",
+     "args": [
+      0
+     ],
+     "expected": 32
+    },
+    {
+     "name": "−10 °C",
+     "kind": "call",
+     "args": [
+      -10
+     ],
+     "expected": 14
+    }
+   ],
+   "success": "Weather tool installed. Scout can reuse the conversion for any reading.",
+   "effect": "tools",
+   "conceptNote": "Functions support reuse. Returning a result lets other code work with it.",
+   "quiz": {
+    "q": "What is the key difference between print() and return?",
+    "options": [
+     "They always do the same thing.",
+     "print() displays; return sends a value back to the caller.",
+     "return can only send strings."
+    ],
+    "correct": 1,
+    "explain": "print() creates visible output. return supplies a result to the code that called the function."
+   },
+   "hintLadder": [
+    "What does the caller receive from your function right now?",
+    "The function returns 0 regardless of celsius. The return line needs the conversion expression.",
+    "return sends a value back. Put the temperature formula after return, inside the function."
+   ],
+   "challenge": "incomplete",
+   "controlPrompt": "Explain the difference between print() and return in your own words.",
+   "assistance": "coach",
+   "briefing": {
+    "title": "Measured, estimated, authored, unknown",
+    "idea": "Every resource number needs a source. Unknown means there is no evidence, not that the value is zero. A total that leaves out unknown steps is only a lower bound: the true total is at least that much.",
+    "example": "Known steps add to 0.2 Wh and one step is unknown: the session used at least 0.2 Wh, possibly much more.",
+    "calc": null,
+    "check": {
+     "q": "A session has 0.3 Wh known and one unknown step. What is its total?",
+     "options": [
+      "Exactly 0.3 Wh",
+      "At least 0.3 Wh",
+      "0 Wh"
+     ],
+     "correct": 1,
+     "explain": "The unknown step cannot be negative, so 0.3 Wh is a lower bound."
+    }
+   },
+   "controlBriefing": {
+    "title": "Reusable tools",
+    "idea": "Engineers package routines they use often, such as a conversion, into tools that can be called many times.",
+    "example": "A conversion tool written once can be used by every rover instrument.",
+    "check": {
+     "q": "Why package a routine as a reusable tool?",
+     "options": [
+      "To use it many times without rewriting it",
+      "To make the rover heavier",
+      "To hide the result"
+     ],
+     "correct": 0,
+     "explain": "Reuse avoids rewriting and reduces errors."
+    }
+   }
+  },
+  {
+   "id": "debug",
+   "title": "Repair the sample collector",
+   "short": "Debug the collector",
+   "phase": 2,
+   "concept": "Debugging & indentation",
+   "file": "collector.py",
+   "story": "A teammate’s function returns after checking only the first reading. Fix it so Scout sums every positive value before sending the report.",
+   "goal": "Repair sum_positive(numbers). Ignore zero and negative values. Return 0 for an empty list.",
+   "starter": "def sum_positive(numbers):\n    total = 0\n    for number in numbers:\n        if number > 0:\n            total += number\n        return total\n",
+   "guide": "Indentation controls which block a line belongs to. A return exits the entire function immediately. Returning after the loop lets every item be processed.",
+   "fn": "sum_positive",
+   "tests": [
+    {
+     "name": "Mixed samples",
+     "kind": "call",
+     "args": [
+      [
+       3,
+       -1,
+       5
+      ]
+     ],
+     "expected": 8
+    },
+    {
+     "name": "No positive samples",
+     "kind": "call",
+     "args": [
+      [
+       -2,
+       0
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "name": "No samples",
+     "kind": "call",
+     "args": [
+      []
+     ],
+     "expected": 0
+    }
+   ],
+   "success": "Collector repaired. Scout’s report now includes every positive sample.",
+   "effect": "collector",
+   "conceptNote": "A tiny indentation change can alter program behavior. Test a mixed list and an empty list.",
+   "quiz": {
+    "q": "Why does the starter fail for [3, -1, 5]?",
+    "options": [
+     "It exits on the first loop iteration.",
+     "Python cannot add positive numbers.",
+     "Lists cannot contain negatives."
+    ],
+    "correct": 0,
+    "explain": "The indented return exits the function before later list items are processed."
+   },
+   "reflection": true,
+   "hintLadder": [
+    "Trace sum_positive([3, -1, 5]) by hand. When does the function stop?",
+    "Look at the indentation of return total. Which block is it inside?",
+    "A return inside a loop exits on the first pass. Move it so it runs once, after the loop."
+   ],
+   "challenge": "boundary",
+   "controlPrompt": "What did you change, and which check confirmed the fix?",
+   "assistance": "coach",
+   "briefing": {
+    "title": "Boundaries: what is counted",
+    "idea": "Every energy number covers some equipment: the CPU package only, the whole device, or a whole data-center facility. Compare numbers only when they use the same boundary and reach the same outcome.",
+    "example": "A CPU counter reading of 0.04 Wh leaves out the screen, memory and GPU, so it cannot be ranked against a whole-laptop meter reading.",
+    "calc": null,
+    "check": {
+     "q": "One number is CPU-only; another is a whole-facility estimate. Can you rank them?",
+     "options": [
+      "Yes, the smaller one is lower",
+      "No, they count different equipment",
+      "Only if both are in Wh"
+     ],
+     "correct": 1,
+     "explain": "Different boundaries include different equipment, so the numbers are not comparable."
+    }
+   },
+   "controlBriefing": {
+    "title": "Testing and debugging",
+    "idea": "Engineers test with ordinary cases, boundary cases and empty inputs, because many bugs only appear at the edges.",
+    "example": "A summing routine should be tested on a mixed list, a list with no positives, and an empty list.",
+    "check": {
+     "q": "Which test is most likely to reveal an early-return bug?",
+     "options": [
+      "A list with several items",
+      "A list with one item",
+      "No test is needed"
+     ],
+     "correct": 0,
+     "explain": "An early return shows up only when later items are skipped."
+    }
+   }
+  },
+  {
+   "id": "launch",
+   "title": "Complete your independent expedition",
+   "short": "Ready for launch",
+   "phase": 2,
+   "concept": "Independent application",
+   "file": "launch.py",
+   "story": "Scout needs one final check before leaving base. Count readings inside an inclusive safe interval. Combine functions, loops, comparisons, and a counter without new companion help.",
+   "goal": "Complete count_safe(readings, low, high). Count values from low through high, including both boundaries. Return 0 for an empty list.",
+   "starter": "def count_safe(readings, low, high):\n    count = 0\n    # Count readings inside the safe interval\n    return count\n",
+   "guide": "You may use the syntax guide, but no new companion help is available. low <= reading <= high checks both inclusive boundaries. Use return to send back the final count.",
+   "fn": "count_safe",
+   "tests": [
+    {
+     "name": "Mixed readings",
+     "kind": "call",
+     "args": [
+      [
+       10,
+       20,
+       25,
+       30,
+       40
+      ],
+      20,
+      30
+     ],
+     "expected": 3
+    },
+    {
+     "name": "Both boundaries",
+     "kind": "call",
+     "args": [
+      [
+       20,
+       30
+      ],
+      20,
+      30
+     ],
+     "expected": 2
+    },
+    {
+     "name": "Empty route",
+     "kind": "call",
+     "args": [
+      [],
+      20,
+      30
+     ],
+     "expected": 0
+    },
+    {
+     "name": "Negative readings",
+     "kind": "call",
+     "args": [
+      [
+       -3,
+       -2,
+       0,
+       2
+      ],
+      -2,
+      0
+     ],
+     "expected": 2
+    }
+   ],
+   "success": "Expedition ready. Scout leaves base with your tested Python systems online.",
+   "effect": "launch",
+   "conceptNote": "This is immediate practice on a new problem. A later task outside the game is needed to assess lasting learning.",
+   "quiz": {
+    "q": "For [5, 10, 15, 20] with low 10 and high 15, what should the function return?",
+    "options": [
+     "1",
+     "2",
+     "4"
+    ],
+    "correct": 1,
+    "explain": "10 and 15 are both inside the inclusive interval. The result is 2."
+   },
+   "reflection": true,
+   "hintLadder": [],
+   "challenge": "transfer",
+   "controlPrompt": "Which earlier mission helped you most with this task, and how?",
+   "assistance": "none",
+   "briefing": {
+    "title": "Trade-offs and decisions",
+    "idea": "An option can be lower on energy but higher on water. Then no option is best on both, and the choice depends on priorities, such as local water stress, which you should state. Overlapping ranges mean you cannot tell. Learning matters too: help that teaches you may be worth its cost.",
+    "example": "Option A: 0.6 Wh and 0.4 mL. Option B: 0.4 Wh and 0.8 mL. Neither dominates; in a drought-stressed region A may be the better choice.",
+    "calc": null,
+    "check": {
+     "q": "A uses less energy but more water than B. Which is best?",
+     "options": [
+      "A",
+      "B",
+      "It depends on priorities: a trade-off"
+     ],
+     "correct": 2,
+     "explain": "When each option wins on a different dimension, the decision depends on stated priorities."
+    }
+   },
+   "controlBriefing": {
+    "title": "Mission readiness",
+    "idea": "Before leaving base, every system must pass its own checks and the rover must pass one final combined check.",
+    "example": "A rover with working radio, power, sensors and tools is cleared for the survey trip.",
+    "check": {
+     "q": "When is a rover cleared to leave base?",
+     "options": [
+      "When every system and the final check pass",
+      "When the battery is full",
+      "When the radio works"
+     ],
+     "correct": 0,
+     "explain": "All systems and a final combined check must pass."
+    }
+   }
+  }
+ ],
+ "phases": [
+  {
+   "title": "First contact",
+   "subtitle": "A gentle start",
+   "range": "1–3"
+  },
+  {
+   "title": "Explore the basics",
+   "subtitle": "Decisions and repetition",
+   "range": "4–6"
+  },
+  {
+   "title": "Expedition skills",
+   "subtitle": "Combine, debug, apply",
+   "range": "7–10"
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Scout: Start local game",
+      "type": "shell",
+      "command": "python3 server.py",
+      "windows": {
+        "command": "py server.py"
+      },
+      "isBackground": true,
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Scout: Start study server (32B model)",
+      "type": "shell",
+      "command": "python3 server.py --model qwen2.5-coder:32b --single-model",
+      "windows": {
+        "command": "py server.py --model qwen2.5-coder:32b --single-model"
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Scout: Start with research collection",
+      "type": "shell",
+      "command": "python3 server.py --collect data/sessions",
+      "windows": {
+        "command": "py server.py --collect data/sessions"
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Scout: Run tests",
+      "type": "shell",
+      "command": "python3 -m unittest discover -s tests -v && node --test tests/js/scenarios.test.mjs",
+      "windows": {
+        "command": "py -m unittest discover -s tests -v; node --test tests/js/scenarios.test.mjs"
+      },
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Scout: Calibrate estimates",
+      "type": "shell",
+      "command": "python3 tools/calibrate.py --rounds 3",
+      "windows": {
+        "command": "py tools/calibrate.py --rounds 3"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

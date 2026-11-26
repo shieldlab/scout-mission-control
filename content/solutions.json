@@ -1,0 +1,12 @@
+{
+ "hello": "print(\"Hello, world!\")\n",
+ "name": "name = \"Scout\"\nprint(\"Hello,\", name)\n",
+ "power": "battery = 20\nsolar = 15\nreserve = 5\ntotal = battery + solar + reserve\nprint(total)\n",
+ "temperature": "celsius = 20\nfahrenheit = celsius * 9 / 5 + 32\nprint(fahrenheit)\n",
+ "warning": "temperature = 35\nthreshold = 30\nif temperature >= threshold:\n    print(\"ALERT\")\nelse:\n    print(\"SAFE\")\n",
+ "steps": "for step in range(1, 6):\n    print(step)\n",
+ "readings": "readings = [18, 25, 31, 12]\nthreshold = 25\ncount = 0\nfor reading in readings:\n    if reading >= threshold:\n        count += 1\nprint(count)\n",
+ "function": "def to_fahrenheit(celsius):\n    return celsius * 9 / 5 + 32\n",
+ "debug": "def sum_positive(numbers):\n    total = 0\n    for number in numbers:\n        if number > 0:\n            total += number\n    return total\n",
+ "launch": "def count_safe(readings, low, high):\n    count = 0\n    for reading in readings:\n        if low <= reading <= high:\n            count += 1\n    return count\n"
+}

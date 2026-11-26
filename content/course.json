@@ -1,0 +1,83 @@
+{
+ "schema": "scout.course/1.1",
+ "name": "Single-session lab (all ten missions)",
+ "prerequisites": "Students should already know print, variables, arithmetic, if/else, for loops, lists and functions from class.",
+ "estimatedMinutes": [
+  75,
+  95
+ ],
+ "glossary": [
+  [
+   "Power (W)",
+   "How fast electricity is used at one moment, in watts."
+  ],
+  [
+   "Energy (Wh)",
+   "Power multiplied by time, in watt-hours. 1 Wh = 1000 mWh = 3600 joules."
+  ],
+  [
+   "Event",
+   "One computational action recorded by Scout: a code run or a hint request."
+  ],
+  [
+   "Workflow",
+   "All the steps needed to reach an outcome, including every run, hint and regeneration."
+  ],
+  [
+   "Measured",
+   "Read from a hardware energy counter on this computer."
+  ],
+  [
+   "Estimated",
+   "A calibrated average power multiplied by elapsed time."
+  ],
+  [
+   "Authored",
+   "A declared teaching range multiplied by elapsed time; not a measurement."
+  ],
+  [
+   "Unknown",
+   "No evidence for the value. Unknown is not zero."
+  ],
+  [
+   "Lower bound",
+   "The smallest the true value can be. A total that skips unknown steps is a lower bound."
+  ],
+  [
+   "Range (interval)",
+   "A low and a high value, e.g. 0.1–0.4 mWh, when only limits are known."
+  ],
+  [
+   "Boundary",
+   "Which equipment a number covers: CPU package, whole device, or data-center facility."
+  ],
+  [
+   "Data center",
+   "A building of servers that runs remote services such as cloud AI."
+  ],
+  [
+   "IT energy",
+   "Energy used by the servers themselves in a data center."
+  ],
+  [
+   "PUE",
+   "Power usage effectiveness: facility energy ÷ IT energy (1.2 means 20% extra for cooling and power losses)."
+  ],
+  [
+   "WUE (site)",
+   "Water usage effectiveness: litres of on-site cooling water per kWh of IT energy."
+  ],
+  [
+   "Grid water intensity",
+   "Litres of water consumed by power plants per kWh of electricity delivered."
+  ],
+  [
+   "Consumption vs withdrawal",
+   "Withdrawn water is taken and returned; consumed water is lost, mostly by evaporation. Scout uses consumption."
+  ],
+  [
+   "Trade-off",
+   "One option is better on one measure and worse on another, so no option is best on both."
+  ]
+ ]
+}

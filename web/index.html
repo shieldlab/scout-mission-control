@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1622">
+  <title>Scout Mission Control</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <a class="skip" href="#code">Skip to code editor</a>
+  <div id="loading" class="loading" role="status">Loading Scout Mission Control…</div>
+
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Scout Mission Control home">
+      <span class="brandmark" aria-hidden="true">S</span>
+      <span><b>SCOUT</b><small>MISSION CONTROL</small></span>
+    </a>
+    <div class="headerprogress"><span id="progressText"></span><div id="progress" aria-hidden="true"></div></div>
+    <nav aria-label="Session tools">
+      <span id="conditionTag" class="tag"></span>
+      <span id="connection" class="connection" role="status">CONNECTING…</span>
+      <button id="glossary" class="ghost" hidden>Glossary</button>
+      <button id="about" class="ghost">About</button>
+      <button id="journal" class="ghost">Journal <span id="eventCount" class="count">0</span></button>
+      <button id="tutorial" class="ghost" hidden title="Opens the tutorial book in a new browser tab">Tutorial ↗</button>
+      <button id="export" class="secondary">Export session</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <aside class="trail" aria-label="Missions">
+      <p class="eyebrow">YOUR EXPEDITION</p>
+      <ol id="missionList" class="missionlist"></ol>
+      <div class="trailfoot">
+        <p>No lives to lose. Try, test, and learn.</p>
+        <button id="importSession" class="ghost">Load expedition file</button>
+        <input id="importFile" type="file" accept=".json,application/json" hidden>
+        <button id="newSession" class="ghost">New expedition</button>
+      </div>
+    </aside>
+
+    <main id="main">
+      <section class="missionintro">
+        <div>
+          <p class="eyebrow" id="phaseLabel"></p>
+          <h1 id="missionTitle" tabindex="-1"></h1>
+          <p id="missionStory"></p>
+        </div>
+        <span id="missionConcept" class="concept"></span>
+      </section>
+
+      <section class="world" aria-label="Rover surface feed">
+        <div class="worldbar"><span><i class="live-dot" aria-hidden="true"></i> SCOUT / SURFACE FEED</span><span class="fiction">Fictional rover systems</span></div>
+        <div id="scene"></div>
+        <div class="worldfoot">
+          <span id="worldStatus" aria-live="polite"></span>
+          <span class="camera"><button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomIn" aria-label="Zoom in">+</button></span>
+        </div>
+      </section>
+
+      <section id="observatory" class="observatory" aria-label="Resource observatory" hidden></section>
+
+      <section id="briefingSlot" aria-label="Mission briefing" hidden></section>
+
+      <div class="playgrid">
+        <section class="coding" aria-label="Code">
+          <div class="filebar"><span class="filename"><i aria-hidden="true"></i><span id="fileName"></span></span><span id="runtime" class="micro"></span></div>
+          <div class="task">
+            <p class="eyebrow">YOUR NEXT MOVE</p>
+            <p id="missionGoal"></p>
+            <details id="syntax"><summary>Remember from class</summary><p id="guide"></p></details>
+          </div>
+          <div class="editor">
+            <pre id="lineNumbers" aria-hidden="true"></pre>
+            <textarea id="code" aria-label="Python code editor. Tab inserts spaces; press Escape then Tab to leave the editor." spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+          </div>
+          <div class="runbar">
+            <button id="stopRun" class="secondary" disabled>■ Stop</button>
+            <button id="restore" class="ghost">Restore starter</button>
+            <button id="download" class="ghost">Download .py</button>
+            <span id="editStatus" class="micro" aria-live="polite"></span>
+            <button id="run" class="primary">Run code <kbd>Ctrl ↵</kbd></button>
+          </div>
+          <section class="output" aria-label="Mission console">
+            <div class="sectionhead"><h2>Mission console</h2><span id="testSummary" aria-live="polite"></span></div>
+            <pre id="stdout"></pre>
+            <ul id="tests" class="tests" aria-live="polite"></ul>
+            <p id="runNotice" class="notice"></p>
+          </section>
+          <section id="review" class="review" aria-label="Mission review" hidden></section>
+        </section>
+
+        <aside class="toolkit" aria-labelledby="toolkitTitle">
+          <p class="eyebrow">HELP WHEN YOU NEED IT</p>
+          <h2 id="toolkitTitle"></h2>
+          <div id="support"></div>
+        </aside>
+      </div>
+      <footer><span>Scout Mission Control · research prototype · local Python + optional local LLM</span><span id="saveStatus">Saved in this browser</span></footer>
+    </main>
+  </div>
+
+  <dialog id="dialog" aria-labelledby="dialogTitle">
+    <div class="dialoghead"><h2 id="dialogTitle"></h2><button id="closeDialog" class="ghost" aria-label="Close">✕</button></div>
+    <div id="dialogBody"></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
