@@ -23,7 +23,7 @@ function workflowCard(key, w) {
 /** Interval plot in the energy-water plane (mirrors Figure 4 of the paper). */
 export function intervalPlot(a, b) {
   const W = 320, H = 210, P = 36;
-  const boxes = [['A', a, '#4ea1f0'], ['B', b, '#f48a52']].map(([k, w, c]) => ({ k, c, e: energy(w).total, w: water(w).total }));
+  const boxes = [['A', a, '#2f80d0'], ['B', b, '#d9682b']].map(([k, w, c]) => ({ k, c, e: energy(w).total, w: water(w).total }));
   const finite = v => (v === Infinity ? null : v);
   const emax = Math.max(...boxes.flatMap(x => [x.e[0], finite(x.e[1]) ?? x.e[0] * 2])) * 1.25 || 1;
   const wmax = Math.max(...boxes.flatMap(x => [x.w[0], finite(x.w[1]) ?? x.w[0] * 2])) * 1.25 || 1;
